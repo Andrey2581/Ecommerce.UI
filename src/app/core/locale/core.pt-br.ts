@@ -4,12 +4,14 @@ export const CORE_LOCALE = {
     login: 'Entrar | Gestão Ecommerce',
     home: 'Início | Gestão Ecommerce',
     categories: 'Categorias | Gestão Ecommerce',
+    products: 'Produtos | Gestão Ecommerce',
   },
   menu: {
     label: 'Menu principal',
     toggle: 'Abrir ou fechar o menu',
     home: 'Início',
     categories: 'Categorias',
+    products: 'Produtos',
   },
   logout: 'Sair',
 };
