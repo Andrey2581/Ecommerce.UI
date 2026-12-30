@@ -10,15 +10,14 @@ import { AuthService } from '@core/auth/auth.service';
 import { apiErrorMessage } from '@shared/utils/api-error';
 import { firstValueFrom } from 'rxjs';
 import { CATEGORIES_LOCALE } from '../../locale/categories.pt-br';
-import { Category } from '../../models/category.model';
-import { CategoryService } from '../../services/category.service';
+import { Category } from '@shared/models/category.model';
+import { CategoryService } from '@shared/services/category.service';
 import { CategoryForm } from '../category-form/category-form';
 
 @Component({
   selector: 'app-category-list',
   imports: [MatButtonModule, MatIconModule, MatProgressBarModule, MatTableModule, MatTooltipModule],
   templateUrl: './category-list.html',
-  styleUrl: './category-list.scss',
 })
 export class CategoryList {
   private readonly service = inject(CategoryService);

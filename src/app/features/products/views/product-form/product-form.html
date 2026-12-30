@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>{{ product ? locale.edit : locale.create }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <div class="grid-form">
+      <mat-form-field class="xs-12 s-8">
+        <mat-label>{{ locale.name }}</mat-label>
+        <input matInput formControlName="name" [maxlength]="nameMaxLength" />
+        <mat-error>{{ locale.nameRequired }}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="xs-12 s-4">
+        <mat-label>{{ locale.sku }}</mat-label>
+        <input matInput formControlName="sku" [maxlength]="skuMaxLength" />
+        <mat-error>{{ locale.skuRequired }}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="xs-12 s-8">
+        <mat-label>{{ locale.category }}</mat-label>
+        <mat-select formControlName="categoryId">
+          @for (category of categories; track category.id) {
+            <mat-option [value]="category.id">{{ category.name }}</mat-option>
+          }
+        </mat-select>
+        @if (!categories.length) {
+          <mat-hint>{{ locale.noCategories }}</mat-hint>
+        }
+        <mat-error>{{ locale.categoryRequired }}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="xs-12 s-4">
+        <mat-label>{{ locale.price }}</mat-label>
+        <span matTextPrefix>R$&nbsp;</span>
+        <input matInput type="number" step="0.01" formControlName="price" />
+        <mat-error>{{ locale.priceInvalid }}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="xs-12">
+        <mat-label>{{ locale.description }}</mat-label>
+        <textarea
+          matInput
+          rows="3"
+          formControlName="description"
+          [maxlength]="descriptionMaxLength"
+        ></textarea>
+      </mat-form-field>
+      @if (error()) {
+        <p class="xs-12 form-error" role="alert">{{ error() }}</p>
+      }
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>{{ locale.cancel }}</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">{{ locale.save }}</button>
+  </mat-dialog-actions>
+</form>

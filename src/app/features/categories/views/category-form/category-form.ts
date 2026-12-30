@@ -11,8 +11,8 @@ import {
   Category,
   CATEGORY_DESCRIPTION_MAX_LENGTH,
   CATEGORY_NAME_MAX_LENGTH,
-} from '../../models/category.model';
-import { CategoryService } from '../../services/category.service';
+} from '@shared/models/category.model';
+import { CategoryService } from '@shared/services/category.service';
 
 /** Cria ou, se receber uma categoria, edita. Fecha com `true` quando salva. */
 @Component({

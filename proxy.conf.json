@@ -1,4 +1,5 @@
 {
   "/api/auth": { "target": "https://localhost:7060", "secure": false },
-  "/api/categories": { "target": "http://localhost:5256" }
+  "/api/categories": { "target": "http://localhost:5256" },
+  "/api/products": { "target": "http://localhost:5256" }
 }

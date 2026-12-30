@@ -5,6 +5,7 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 @use './app/shared/styles/grid';
+@use './app/shared/styles/table';
 
 html {
   height: 100%;
@@ -36,6 +37,10 @@ body {
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
+}
+
+h1 {
+  margin: 0;
 }
 
 .form-error {

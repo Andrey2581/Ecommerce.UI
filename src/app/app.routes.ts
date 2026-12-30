@@ -29,6 +29,13 @@ export const routes: Routes = [
             (m) => m.CategoryList,
           ),
       },
+      {
+        path: 'products',
+        title: CORE_LOCALE.titles.products,
+        data: { permission: 'products.view' },
+        loadComponent: () =>
+          import('./features/products/views/product-list/product-list').then((m) => m.ProductList),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

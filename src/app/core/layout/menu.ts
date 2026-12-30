@@ -15,4 +15,10 @@ export const MENU: MenuItem[] = [
     route: '/categories',
     permission: 'categories.view',
   },
+  {
+    label: CORE_LOCALE.menu.products,
+    icon: 'inventory_2',
+    route: '/products',
+    permission: 'products.view',
+  },
 ];

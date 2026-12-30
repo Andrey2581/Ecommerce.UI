@@ -1,0 +1,18 @@
+.table-container {
+  // Em telas estreitas a tabela rola sozinha, sem empurrar a página.
+  overflow-x: auto;
+
+  .actions {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .number {
+    text-align: right;
+  }
+
+  .empty {
+    padding: 1rem;
+    text-align: center;
+  }
+}
