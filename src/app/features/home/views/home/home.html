@@ -1,0 +1,10 @@
+<h1>{{ locale.welcome }}, {{ user()?.name }}!</h1>
+<p>{{ shortcuts().length ? locale.subtitle : locale.noAccess }}</p>
+<div class="grid-form">
+  @for (item of shortcuts(); track item.route) {
+    <a class="xs-12 s-6 m-4 l-3" matButton="outlined" [routerLink]="item.route">
+      <mat-icon>{{ item.icon }}</mat-icon>
+      {{ item.label }}
+    </a>
+  }
+</div>

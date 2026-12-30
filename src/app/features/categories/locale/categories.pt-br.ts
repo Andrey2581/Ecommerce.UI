@@ -1,0 +1,18 @@
+export const CATEGORIES_LOCALE = {
+  title: 'Categorias',
+  create: 'Nova categoria',
+  edit: 'Editar categoria',
+  activate: 'Ativar categoria',
+  deactivate: 'Inativar categoria',
+  name: 'Nome',
+  description: 'Descrição',
+  status: 'Situação',
+  actions: 'Ações',
+  active: 'Ativa',
+  inactive: 'Inativa',
+  empty: 'Nenhuma categoria cadastrada.',
+  retry: 'Tentar novamente',
+  nameRequired: 'Informe o nome',
+  save: 'Salvar',
+  cancel: 'Cancelar',
+};

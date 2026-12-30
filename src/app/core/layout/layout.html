@@ -1,0 +1,47 @@
+<mat-toolbar class="toolbar">
+  <button
+    matIconButton
+    type="button"
+    [attr.aria-label]="locale.menu.toggle"
+    (click)="sidenav.toggle()"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="app-name">{{ locale.appName }}</span>
+  @if (environmentLabel) {
+    <span class="environment">{{ environmentLabel }}</span>
+  }
+  <span class="spacer"></span>
+  <span class="user">{{ user()?.name }}</span>
+  <button matIconButton type="button" [attr.aria-label]="locale.logout" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="container">
+  <mat-sidenav #sidenav [mode]="isWide() ? 'side' : 'over'" [opened]="isWide()">
+    <mat-nav-list [attr.aria-label]="locale.menu.label">
+      @for (item of menu(); track item.route) {
+        <a
+          mat-list-item
+          routerLinkActive
+          #link="routerLinkActive"
+          ariaCurrentWhenActive="page"
+          [routerLink]="item.route"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+          [activated]="link.isActive"
+          (click)="isWide() || sidenav.close()"
+        >
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main>
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

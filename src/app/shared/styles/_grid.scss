@@ -1,0 +1,52 @@
+// Grid responsiva de 12 colunas. Gera, para cada tamanho, as classes de 1 a 12:
+// xs-* (sempre), s-* (600px), m-* (960px), l-* (1280px) e xl-* (1920px).
+@mixin columns($size) {
+  @for $i from 1 through 12 {
+    .#{$size}-#{$i} {
+      grid-column: span $i;
+    }
+  }
+}
+
+@include columns('xs');
+
+@for $i from 2 through 7 {
+  .row-#{$i} {
+    grid-row: span $i;
+  }
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+
+  .center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+}
+
+$breakpoints: (
+  's': 600px,
+  'm': 960px,
+  'l': 1280px,
+  'xl': 1920px,
+);
+
+@each $size, $width in $breakpoints {
+  @media (min-width: $width) {
+    @include columns($size);
+  }
+}
