@@ -1,0 +1,49 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.toolbar {
+  gap: 0.5rem;
+}
+
+.app-name,
+.user {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.environment {
+  padding: 0.125rem 0.75rem;
+  border-radius: 1rem;
+  background-color: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+  font: var(--mat-sys-label-medium);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.user {
+  font: var(--mat-sys-body-medium);
+}
+
+.container {
+  flex: 1;
+}
+
+mat-sidenav {
+  width: 240px;
+}
+
+main {
+  padding: 1rem;
+}
+
+@media (max-width: 599.98px) {
+  .user {
+    display: none;
+  }
+}

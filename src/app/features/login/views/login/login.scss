@@ -1,0 +1,22 @@
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+}
+
+mat-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+h1 {
+  margin: 0;
+  font: inherit;
+}
+
+form {
+  margin-top: 1rem;
+}
