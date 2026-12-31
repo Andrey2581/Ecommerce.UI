@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>{{ locale.move }}: {{ product.name }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    @let isAdjustment = form.controls.type.value === 'Adjustment';
+    <div class="grid-form">
+      <mat-form-field class="xs-12 s-6">
+        <mat-label>{{ locale.type }}</mat-label>
+        <mat-select formControlName="type">
+          @for (type of types; track type) {
+            <mat-option [value]="type">{{ locale.types[type] }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="xs-12 s-6">
+        <mat-label>{{ isAdjustment ? locale.countedBalance : locale.quantity }}</mat-label>
+        <input matInput type="number" step="1" formControlName="quantity" />
+        <mat-hint>{{ locale.currentBalance }}: {{ product.stockQuantity }}</mat-hint>
+        <mat-error>{{
+          isAdjustment ? locale.zeroOrMoreInvalid : locale.positiveInvalid
+        }}</mat-error>
+      </mat-form-field>
+      <mat-form-field class="xs-12">
+        <mat-label>{{ locale.reason }}</mat-label>
+        <input matInput formControlName="reason" [maxlength]="reasonMaxLength" />
+        <mat-error>{{ locale.reasonRequired }}</mat-error>
+      </mat-form-field>
+      @if (error()) {
+        <p class="xs-12 form-error" role="alert">{{ error() }}</p>
+      }
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>{{ locale.cancel }}</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">{{ locale.save }}</button>
+  </mat-dialog-actions>
+</form>

@@ -36,6 +36,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/products/views/product-list/product-list').then((m) => m.ProductList),
       },
+      {
+        path: 'products/:id/stock',
+        title: CORE_LOCALE.titles.stock,
+        data: { permission: 'stock.view' },
+        loadComponent: () => import('./features/products/views/stock/stock').then((m) => m.Stock),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

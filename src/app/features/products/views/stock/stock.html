@@ -1,0 +1,107 @@
+<div class="grid-form">
+  <div class="xs-12 m-6 heading">
+    <a
+      matIconButton
+      routerLink="/products"
+      [matTooltip]="locale.back"
+      [attr.aria-label]="locale.back"
+    >
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <div>
+      <h1>{{ locale.title }}</h1>
+      @if (product(); as product) {
+        <span>{{ product.name }} ({{ product.sku }})</span>
+      }
+    </div>
+  </div>
+  @if (product(); as product) {
+    @if (canEdit()) {
+      <div class="xs-12 m-6 right buttons">
+        <button matButton="outlined" type="button" (click)="openForm('minimum')">
+          {{ locale.changeMinimum }}
+        </button>
+        <button matButton="filled" type="button" (click)="openForm('movement')">
+          <mat-icon>swap_vert</mat-icon>
+          {{ locale.move }}
+        </button>
+      </div>
+    }
+
+    <dl class="xs-12 summary">
+      <div>
+        <dt>{{ locale.balance }}</dt>
+        <dd>{{ product.stockQuantity }}</dd>
+      </div>
+      <div>
+        <dt>{{ locale.minimum }}</dt>
+        <dd>{{ product.minimumStock }}</dd>
+      </div>
+      @if (product.stockQuantity < product.minimumStock) {
+        <div class="low-stock">
+          <mat-icon>warning</mat-icon>
+          {{ locale.lowStock }}
+        </div>
+      }
+    </dl>
+  }
+
+  <h2 class="xs-12">{{ locale.history }}</h2>
+  <div class="xs-12 table-container">
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+    @if (error()) {
+      <p class="form-error" role="alert">{{ error() }}</p>
+      <button matButton type="button" (click)="load()">{{ locale.retry }}</button>
+    } @else {
+      <table mat-table [dataSource]="movements()">
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.date }}</th>
+          <td mat-cell *matCellDef="let movement">{{ movement.createdAt | date: 'short' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.type }}</th>
+          <td mat-cell *matCellDef="let movement">{{ typeLabels[movement.type] }}</td>
+        </ng-container>
+        <ng-container matColumnDef="change">
+          <th mat-header-cell *matHeaderCellDef class="number">{{ locale.change }}</th>
+          <td mat-cell *matCellDef="let movement" class="number">
+            {{ movement.change > 0 ? '+' : '' }}{{ movement.change }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="balance">
+          <th mat-header-cell *matHeaderCellDef class="number">{{ locale.balance }}</th>
+          <td mat-cell *matCellDef="let movement" class="number">{{ movement.balance }}</td>
+        </ng-container>
+        <ng-container matColumnDef="reason">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.reason }}</th>
+          <td mat-cell *matCellDef="let movement">{{ movement.reason }}</td>
+        </ng-container>
+        <ng-container matColumnDef="user">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.user }}</th>
+          <td mat-cell *matCellDef="let movement">
+            {{ movement.userName ?? (movement.userId ? locale.user + ' ' + movement.userId : '—') }}
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+        <tr *matNoDataRow>
+          <td class="empty" [attr.colspan]="columns.length">
+            {{ loading() ? '' : locale.empty }}
+          </td>
+        </tr>
+      </table>
+    }
+  </div>
+  <mat-paginator
+    class="xs-12"
+    showFirstLastButtons
+    [length]="totalCount()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="changePage($event)"
+  />
+</div>

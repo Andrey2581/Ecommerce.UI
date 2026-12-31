@@ -1,0 +1,32 @@
+import { StockMovementType } from '../models/stock.model';
+
+export const STOCK_LOCALE = {
+  title: 'Estoque',
+  back: 'Voltar para produtos',
+  balance: 'Saldo',
+  minimum: 'Estoque mínimo',
+  lowStock: 'Estoque baixo',
+  move: 'Movimentar',
+  changeMinimum: 'Alterar mínimo',
+  history: 'Histórico',
+  date: 'Data',
+  type: 'Tipo',
+  change: 'Quantidade',
+  reason: 'Motivo',
+  user: 'Usuário',
+  types: {
+    Entry: 'Entrada',
+    Exit: 'Saída',
+    Adjustment: 'Ajuste',
+  } satisfies Record<StockMovementType, string>,
+  empty: 'Nenhuma movimentação registrada.',
+  retry: 'Tentar novamente',
+  quantity: 'Quantidade',
+  countedBalance: 'Saldo contado',
+  currentBalance: 'Saldo atual',
+  positiveInvalid: 'Informe um número inteiro maior que zero',
+  zeroOrMoreInvalid: 'Informe um número inteiro, zero ou mais',
+  reasonRequired: 'Informe o motivo do ajuste',
+  save: 'Salvar',
+  cancel: 'Cancelar',
+};

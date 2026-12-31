@@ -14,6 +14,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '@core/auth/auth.service';
 import { PaginatorIntl } from '@shared/locale/paginator-intl';
 import { Category } from '@shared/models/category.model';
@@ -41,6 +42,7 @@ import { ProductForm, ProductFormData } from '../product-form/product-form';
     MatTableModule,
     MatTooltipModule,
     ReactiveFormsModule,
+    RouterLink,
   ],
   // Aqui, e não na raiz, para o paginador não pesar no carregamento inicial.
   providers: [{ provide: MatPaginatorIntl, useClass: PaginatorIntl }],
@@ -65,6 +67,7 @@ export class ProductList {
   protected readonly error = signal('');
 
   protected readonly canEdit = computed(() => this.auth.hasPermission('products.edit'));
+  protected readonly canViewStock = computed(() => this.auth.hasPermission('stock.view'));
   protected readonly canViewCategories = computed(() => this.auth.hasPermission('categories.view'));
   // Sem ver as categorias não há como escolher uma para o produto novo.
   protected readonly canCreate = computed(() => this.canEdit() && this.canViewCategories());
@@ -75,7 +78,7 @@ export class ProductList {
     'price',
     'stock',
     'status',
-    ...(this.canEdit() ? ['actions'] : []),
+    ...(this.canEdit() || this.canViewStock() ? ['actions'] : []),
   ]);
 
   protected readonly filters = inject(FormBuilder).group({
