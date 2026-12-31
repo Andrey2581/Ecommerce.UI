@@ -8,14 +8,10 @@ import { MatSelectModule } from '@angular/material/select';
 import { Role } from '@shared/models/role.model';
 import { RoleService } from '@shared/services/role.service';
 import { apiErrorMessage } from '@shared/utils/api-error';
+import { PASSWORD_VALIDATORS } from '@shared/utils/password';
 import { firstValueFrom } from 'rxjs';
 import { USERS_LOCALE } from '../../locale/users.pt-br';
-import {
-  PASSWORD_VALIDATORS,
-  User,
-  USER_EMAIL_MAX_LENGTH,
-  USER_NAME_MAX_LENGTH,
-} from '../../models/user.model';
+import { User, USER_EMAIL_MAX_LENGTH, USER_NAME_MAX_LENGTH } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
 
 /** Cria ou, se receber um usuário, edita. Fecha com `true` quando salva. */

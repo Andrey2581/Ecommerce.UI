@@ -5,9 +5,10 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { apiErrorMessage } from '@shared/utils/api-error';
+import { PASSWORD_VALIDATORS } from '@shared/utils/password';
 import { firstValueFrom } from 'rxjs';
 import { USERS_LOCALE } from '../../locale/users.pt-br';
-import { PASSWORD_VALIDATORS, User } from '../../models/user.model';
+import { User } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
 
 /** Define uma senha nova para outro usuário. Fecha com `true` quando salva. */
