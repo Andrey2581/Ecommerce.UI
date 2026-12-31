@@ -12,14 +12,6 @@ import { AuthService } from './auth.service';
 @Component({ template: '' })
 class Page {}
 
-function token(name: string, permission: string[] = [], role?: string): string {
-  const bytes = new TextEncoder().encode(JSON.stringify({ name, permission, role }));
-  const payload = btoa(String.fromCharCode(...bytes))
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_');
-  return `x.${payload.replace(/=+$/, '')}.x`;
-}
-
 const settle = () => new Promise((resolve) => setTimeout(resolve));
 const unauthorized = { status: 401, statusText: 'Unauthorized' };
 
@@ -28,11 +20,6 @@ describe('Autenticação', () => {
   let backend: HttpTestingController;
 
   beforeEach(() => {
-    // O jsdom não implementa a Web Locks API.
-    vi.stubGlobal('navigator', {
-      ...navigator,
-      locks: { request: (_: string, action: () => unknown) => action() },
-    });
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(withInterceptors([authInterceptor])),
@@ -54,66 +41,65 @@ describe('Autenticação', () => {
     backend = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => {
-    backend.verify();
-    vi.unstubAllGlobals();
-  });
+  afterEach(() => backend.verify());
 
-  async function login(accessToken: string): Promise<void> {
+  async function login(...permissions: string[]): Promise<void> {
     const done = auth.login({ email: 'a@a.com', password: 'x' });
-    backend.expectOne('/api/auth/login').flush({ accessToken });
+    backend.expectOne('/api/auth/login').flush({ name: 'Ana', permissions });
     await done;
   }
 
-  it('lê nome com acento e permissões do token', async () => {
-    await login(token('João Ação', ['stock.view']));
+  const get = (url: string) =>
+    firstValueFrom(TestBed.inject(HttpClient).get(url)).catch((error) => error.status);
 
-    expect(auth.user()).toEqual({ name: 'João Ação', permissions: ['stock.view'] });
-    expect(auth.hasPermission('stock.edit')).toBe(false);
-  });
+  it('conhece só as permissões que o gateway devolveu', async () => {
+    await login('stock.view');
 
-  it('só o perfil de administrador do token libera o que é do administrador', async () => {
-    await login(token('Ana', ['stock.view']));
-    expect(auth.hasPermission('admin')).toBe(false);
-
-    await login(token('Ana', ['stock.view'], 'admin'));
-    expect(auth.hasPermission('admin')).toBe(true);
+    expect(auth.user()?.name).toBe('Ana');
     expect(auth.hasPermission('stock.view')).toBe(true);
+    expect(auth.hasPermission('admin')).toBe(false);
   });
 
-  it('renova uma única vez para requisições simultâneas e as repete com o token novo', async () => {
-    await login(token('Antigo'));
-    const http = TestBed.inject(HttpClient);
-    const results = ['/api/a', '/api/b'].map((url) => firstValueFrom(http.get(url)));
+  it('recupera a sessão ao abrir e entende que 401 é não estar logado', async () => {
+    let done = auth.load();
+    backend.expectOne('/api/auth/session').flush({ name: 'Ana', permissions: [] });
+    await done;
+    expect(auth.user()?.name).toBe('Ana');
+
+    done = auth.load();
+    backend.expectOne('/api/auth/session').flush(null, unauthorized);
+    await done;
+    expect(auth.user()).toBeNull();
+  });
+
+  it('volta uma única vez ao login quando a sessão acaba', async () => {
+    await login();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+    const results = [get('/api/a'), get('/api/b')];
 
     backend.expectOne('/api/a').flush(null, unauthorized);
     backend.expectOne('/api/b').flush(null, unauthorized);
-    backend.expectOne('/api/auth/refresh').flush({ accessToken: token('Novo') });
-    await settle();
 
-    for (const url of ['/api/a', '/api/b']) {
-      const retry = backend.expectOne(url);
-      expect(retry.request.headers.get('Authorization')).toBe(`Bearer ${token('Novo')}`);
-      retry.flush('ok');
-    }
-    expect(await Promise.all(results)).toEqual(['ok', 'ok']);
-  });
-
-  it('volta ao login quando a sessão acabou', async () => {
-    await login(token('Ana'));
-    const result = firstValueFrom(TestBed.inject(HttpClient).get('/api/a')).catch((e) => e.status);
-
-    backend.expectOne('/api/a').flush(null, unauthorized);
-    backend.expectOne('/api/auth/refresh').flush(null, unauthorized);
-
-    expect(await result).toBe(401);
+    expect(await Promise.all(results)).toEqual([401, 401]);
     await settle();
     expect(auth.user()).toBeNull();
+    expect(navigate).toHaveBeenCalledTimes(1);
     expect(TestBed.inject(Router).url).toBe('/login?returnUrl=%2F');
   });
 
+  it('atualiza as permissões quando a API recusa por falta delas', async () => {
+    await login('stock.view', 'stock.edit');
+    const result = get('/api/a');
+    backend.expectOne('/api/a').flush(null, { status: 403, statusText: 'Forbidden' });
+    expect(await result).toBe(403);
+
+    backend.expectOne('/api/auth/session').flush({ name: 'Ana', permissions: ['stock.view'] });
+    await settle();
+    expect(auth.hasPermission('stock.edit')).toBe(false);
+  });
+
   it.each([204, 500])('sai depois de trocar a senha, mesmo se o logout der %s', async (status) => {
-    await login(token('Ana'));
+    await login();
     const done = auth.changePassword('atual', 'nova-senha');
 
     const change = backend.expectOne({ method: 'PUT', url: '/api/auth/password' });
@@ -126,12 +112,15 @@ describe('Autenticação', () => {
     expect(auth.user()).toBeNull();
   });
 
-  it('não envia o token para outros endereços', async () => {
-    await login(token('Ana'));
-    TestBed.inject(HttpClient).get('https://example.com/api/a').subscribe();
+  it('envia o cabeçalho anti-CSRF só para a própria API', () => {
+    const http = TestBed.inject(HttpClient);
+    http.post('/api/a', null).subscribe();
+    http.get('https://example.com/api/a').subscribe();
 
-    const request = backend.expectOne('https://example.com/api/a').request;
-    expect(request.headers.has('Authorization')).toBe(false);
+    expect(backend.expectOne('/api/a').request.headers.has('X-CSRF')).toBe(true);
+    expect(backend.expectOne('https://example.com/api/a').request.headers.has('X-CSRF')).toBe(
+      false,
+    );
   });
 
   it('a rota exige login e depois a permissão', async () => {
@@ -139,11 +128,11 @@ describe('Autenticação', () => {
     const harness = await RouterTestingHarness.create('/stock');
     expect(router.url).toBe('/login?returnUrl=%2Fstock');
 
-    await login(token('Ana'));
+    await login();
     await harness.navigateByUrl('/stock');
     expect(router.url).toBe('/');
 
-    await login(token('Ana', ['stock.view']));
+    await login('stock.view');
     await harness.navigateByUrl('/stock');
     expect(router.url).toBe('/stock');
   });

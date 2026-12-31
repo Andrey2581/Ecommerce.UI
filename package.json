@@ -19,6 +19,8 @@
     "@angular/material": "^22.3.6",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fontsource/material-symbols-outlined": "^6.0.0",
+    "@fontsource/roboto": "^6.0.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

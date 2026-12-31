@@ -23,11 +23,11 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     { provide: LOCALE_ID, useValue: 'pt-BR' },
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'BRL' },
-    // Recupera a sessão pelo cookie antes de decidir qual tela abrir; se falhar, abre o login.
+    // Descobre quem está logado antes de decidir qual tela abrir; se falhar, abre o login.
     provideAppInitializer(() =>
       inject(AuthService)
-        .refresh()
-        .catch(() => false),
+        .load()
+        .catch(() => undefined),
     ),
   ],
 };

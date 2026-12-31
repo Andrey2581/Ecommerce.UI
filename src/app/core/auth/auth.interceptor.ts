@@ -2,34 +2,34 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { environment } from '@env/environment';
-import { catchError, from, switchMap, throwError } from 'rxjs';
+import { tap } from 'rxjs';
 import { AuthService } from './auth.service';
 
-// Nestes endpoints um 401 não significa token vencido.
-const SESSION_URLS = ['login', 'refresh', 'logout'].map((p) => `${environment.apiUrl}/auth/${p}`);
+// Nestes endpoints um 401 não significa que a sessão acabou no meio do uso.
+const SESSION_URLS = ['login', 'session', 'logout'].map((p) => `${environment.apiUrl}/auth/${p}`);
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
-  if (!request.url.startsWith(`${environment.apiUrl}/`) || SESSION_URLS.includes(request.url)) {
-    return next(request);
-  }
+  if (!request.url.startsWith(`${environment.apiUrl}/`)) return next(request);
 
   const auth = inject(AuthService);
   const router = inject(Router);
-  const send = () =>
-    next(request.clone({ setHeaders: { Authorization: `Bearer ${auth.token()}` } }));
 
-  return send().pipe(
-    catchError((error: HttpErrorResponse) => {
-      if (error.status !== 401) return throwError(() => error);
+  // O gateway recusa gravações sem este cabeçalho, que outro site não consegue enviar.
+  return next(request.clone({ setHeaders: { 'X-CSRF': '1' } })).pipe(
+    tap({
+      error: (error: HttpErrorResponse) => {
+        if (SESSION_URLS.includes(request.url)) return;
 
-      return from(auth.refresh()).pipe(
-        switchMap((renewed) => {
-          if (renewed) return send();
-
+        if (error.status === 401) {
+          // Várias requisições podem falhar juntas: só a primeira leva ao login.
+          if (!auth.user()) return;
+          auth.clear();
           router.navigate(['/login'], { queryParams: { returnUrl: router.url } });
-          return throwError(() => error);
-        }),
-      );
+        } else if (error.status === 403) {
+          // As permissões mudaram depois que a tela abriu: atualiza o menu e os botões.
+          auth.load().catch(() => undefined);
+        }
+      },
     }),
   );
 };
