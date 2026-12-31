@@ -1,0 +1,30 @@
+<h2 mat-dialog-title>{{ role ? locale.edit : locale.create }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <div class="grid-form">
+      <mat-form-field class="xs-12">
+        <mat-label>{{ locale.name }}</mat-label>
+        <input matInput formControlName="name" [maxlength]="nameMaxLength" />
+        <mat-error>{{ locale.nameRequired }}</mat-error>
+      </mat-form-field>
+      <div class="xs-12">
+        <div>{{ locale.permissions }}</div>
+        <small>{{ locale.permissionsHint }}</small>
+        <mat-selection-list formControlName="permissions" [attr.aria-label]="locale.permissions">
+          @for (permission of permissions; track permission.code) {
+            <mat-list-option togglePosition="before" [value]="permission.code">
+              {{ permission.description }}
+            </mat-list-option>
+          }
+        </mat-selection-list>
+      </div>
+      @if (error()) {
+        <p class="xs-12 form-error" role="alert">{{ error() }}</p>
+      }
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>{{ locale.cancel }}</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">{{ locale.save }}</button>
+  </mat-dialog-actions>
+</form>

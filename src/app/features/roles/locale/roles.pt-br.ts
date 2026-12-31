@@ -1,0 +1,16 @@
+export const ROLES_LOCALE = {
+  title: 'Perfis',
+  create: 'Novo perfil',
+  edit: 'Editar perfil',
+  name: 'Nome',
+  permissions: 'Permissões',
+  permissionsHint: 'Editar não inclui ver: marque as duas quando precisar.',
+  fullAccess: 'Acesso total',
+  noPermissions: 'Nenhuma',
+  actions: 'Ações',
+  empty: 'Nenhum perfil cadastrado.',
+  retry: 'Tentar novamente',
+  nameRequired: 'Informe o nome',
+  save: 'Salvar',
+  cancel: 'Cancelar',
+};

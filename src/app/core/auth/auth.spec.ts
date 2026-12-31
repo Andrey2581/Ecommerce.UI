@@ -12,8 +12,8 @@ import { AuthService } from './auth.service';
 @Component({ template: '' })
 class Page {}
 
-function token(name: string, permission: string[] = []): string {
-  const bytes = new TextEncoder().encode(JSON.stringify({ name, permission }));
+function token(name: string, permission: string[] = [], role?: string): string {
+  const bytes = new TextEncoder().encode(JSON.stringify({ name, permission, role }));
   const payload = btoa(String.fromCharCode(...bytes))
     .replace(/\+/g, '-')
     .replace(/\//g, '_');
@@ -70,6 +70,15 @@ describe('Autenticação', () => {
 
     expect(auth.user()).toEqual({ name: 'João Ação', permissions: ['stock.view'] });
     expect(auth.hasPermission('stock.edit')).toBe(false);
+  });
+
+  it('só o perfil de administrador do token libera o que é do administrador', async () => {
+    await login(token('Ana', ['stock.view']));
+    expect(auth.hasPermission('admin')).toBe(false);
+
+    await login(token('Ana', ['stock.view'], 'admin'));
+    expect(auth.hasPermission('admin')).toBe(true);
+    expect(auth.hasPermission('stock.view')).toBe(true);
   });
 
   it('renova uma única vez para requisições simultâneas e as repete com o token novo', async () => {

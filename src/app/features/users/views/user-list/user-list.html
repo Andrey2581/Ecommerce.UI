@@ -1,0 +1,105 @@
+<div class="grid-form">
+  <h1 class="xs-12 s-6">{{ locale.title }}</h1>
+  <div class="xs-12 s-6 right">
+    <button matButton="filled" type="button" (click)="openForm()">
+      <mat-icon>add</mat-icon>
+      {{ locale.create }}
+    </button>
+  </div>
+
+  <form class="xs-12 grid-form" [formGroup]="filters">
+    <mat-form-field class="xs-12 s-8 m-4" subscriptSizing="dynamic">
+      <mat-label>{{ locale.search }}</mat-label>
+      <input matInput type="search" formControlName="search" />
+    </mat-form-field>
+    <mat-form-field class="xs-12 s-4 m-2" subscriptSizing="dynamic">
+      <mat-label>{{ locale.status }}</mat-label>
+      <mat-select formControlName="isActive" canSelectNullableOptions>
+        <mat-option [value]="null">{{ locale.all }}</mat-option>
+        <mat-option [value]="true">{{ locale.active }}</mat-option>
+        <mat-option [value]="false">{{ locale.inactive }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+
+  <div class="xs-12 table-container">
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+    @if (error()) {
+      <p class="form-error" role="alert">{{ error() }}</p>
+      <button matButton type="button" (click)="load()">{{ locale.retry }}</button>
+    } @else {
+      <table mat-table [dataSource]="users()">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.name }}</th>
+          <td mat-cell *matCellDef="let user">{{ user.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.email }}</th>
+          <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+        </ng-container>
+        <ng-container matColumnDef="roles">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.roles }}</th>
+          <td mat-cell *matCellDef="let user">{{ roleNames(user) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.status }}</th>
+          <td mat-cell *matCellDef="let user">
+            {{ user.isActive ? locale.active : locale.inactive }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions">{{ locale.actions }}</th>
+          <td mat-cell *matCellDef="let user" class="actions">
+            <button
+              matIconButton
+              type="button"
+              [matTooltip]="locale.edit"
+              [attr.aria-label]="locale.edit + ': ' + user.name"
+              (click)="openForm(user)"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              matIconButton
+              type="button"
+              [matTooltip]="locale.resetPassword"
+              [attr.aria-label]="locale.resetPassword + ': ' + user.name"
+              (click)="openPasswordForm(user)"
+            >
+              <mat-icon>lock_reset</mat-icon>
+            </button>
+            @let statusAction = user.isActive ? locale.deactivate : locale.activate;
+            <button
+              matIconButton
+              type="button"
+              [matTooltip]="statusAction"
+              [attr.aria-label]="statusAction + ': ' + user.name"
+              (click)="toggleStatus(user)"
+            >
+              <mat-icon>{{ user.isActive ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+        <tr *matNoDataRow>
+          <td class="empty" [attr.colspan]="columns.length">
+            {{ loading() ? '' : locale.empty }}
+          </td>
+        </tr>
+      </table>
+    }
+  </div>
+  <mat-paginator
+    class="xs-12"
+    showFirstLastButtons
+    [length]="totalCount()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="changePage($event)"
+  />
+</div>

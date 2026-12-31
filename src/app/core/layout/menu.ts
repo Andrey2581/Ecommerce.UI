@@ -1,3 +1,4 @@
+import { ADMINISTRATOR } from '@core/auth/auth.model';
 import { CORE_LOCALE } from '@core/locale/core.pt-br';
 
 export interface MenuItem {
@@ -21,4 +22,6 @@ export const MENU: MenuItem[] = [
     route: '/products',
     permission: 'products.view',
   },
+  { label: CORE_LOCALE.menu.users, icon: 'group', route: '/users', permission: ADMINISTRATOR },
+  { label: CORE_LOCALE.menu.roles, icon: 'badge', route: '/roles', permission: ADMINISTRATOR },
 ];
