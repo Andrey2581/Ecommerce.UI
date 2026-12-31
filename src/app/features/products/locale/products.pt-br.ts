@@ -10,6 +10,7 @@ export const PRODUCTS_LOCALE = {
   price: 'Preço',
   category: 'Categoria',
   stock: 'Estoque',
+  openStock: 'Abrir estoque',
   lowStock: 'Estoque baixo',
   status: 'Situação',
   actions: 'Ações',

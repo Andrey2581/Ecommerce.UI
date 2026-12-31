@@ -17,6 +17,10 @@ export class ProductService {
     return this.http.get<PagedResponse<Product>>(this.url, { params });
   }
 
+  getById(id: number): Observable<Product> {
+    return this.http.get<Product>(`${this.url}/${id}`);
+  }
+
   create(product: ProductInput): Observable<Product> {
     return this.http.post<Product>(this.url, product);
   }

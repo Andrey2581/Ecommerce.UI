@@ -5,6 +5,7 @@ export const CORE_LOCALE = {
     home: 'Início | Gestão Ecommerce',
     categories: 'Categorias | Gestão Ecommerce',
     products: 'Produtos | Gestão Ecommerce',
+    stock: 'Estoque | Gestão Ecommerce',
   },
   menu: {
     label: 'Menu principal',
