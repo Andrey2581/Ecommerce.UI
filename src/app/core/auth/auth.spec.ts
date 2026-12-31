@@ -112,6 +112,20 @@ describe('Autenticação', () => {
     expect(TestBed.inject(Router).url).toBe('/login?returnUrl=%2F');
   });
 
+  it.each([204, 500])('sai depois de trocar a senha, mesmo se o logout der %s', async (status) => {
+    await login(token('Ana'));
+    const done = auth.changePassword('atual', 'nova-senha');
+
+    const change = backend.expectOne({ method: 'PUT', url: '/api/auth/password' });
+    expect(change.request.body).toEqual({ currentPassword: 'atual', newPassword: 'nova-senha' });
+    change.flush(null);
+    await settle();
+    backend.expectOne('/api/auth/logout').flush(null, { status, statusText: 'x' });
+    await done;
+
+    expect(auth.user()).toBeNull();
+  });
+
   it('não envia o token para outros endereços', async () => {
     await login(token('Ana'));
     TestBed.inject(HttpClient).get('https://example.com/api/a').subscribe();

@@ -57,6 +57,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/roles/views/role-list/role-list').then((m) => m.RoleList),
       },
+      {
+        path: 'password',
+        title: CORE_LOCALE.titles.password,
+        loadComponent: () =>
+          import('./features/password/views/change-password/change-password').then(
+            (m) => m.ChangePassword,
+          ),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

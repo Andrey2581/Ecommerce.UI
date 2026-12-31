@@ -45,6 +45,13 @@ export class AuthService {
     this.accessToken.set(null);
   }
 
+  /** Troca a senha e sai: a API encerra todas as sessões do usuário, inclusive esta. */
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    await firstValueFrom(this.http.put(`${this.url}/password`, { currentPassword, newPassword }));
+    // A senha já mudou: falhar ao apagar o cookie, que não vale mais, não pode parecer um erro.
+    await this.logout().catch(() => this.accessToken.set(null));
+  }
+
   private async renew(): Promise<boolean> {
     try {
       // Cada renovação troca o cookie: o lock faz as abas renovarem uma de cada vez.

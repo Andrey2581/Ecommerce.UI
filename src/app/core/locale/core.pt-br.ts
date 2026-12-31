@@ -8,6 +8,7 @@ export const CORE_LOCALE = {
     stock: 'Estoque | Gestão Ecommerce',
     users: 'Usuários | Gestão Ecommerce',
     roles: 'Perfis | Gestão Ecommerce',
+    password: 'Trocar senha | Gestão Ecommerce',
   },
   menu: {
     label: 'Menu principal',
@@ -18,5 +19,6 @@ export const CORE_LOCALE = {
     users: 'Usuários',
     roles: 'Perfis',
   },
+  changePassword: 'Trocar senha',
   logout: 'Sair',
 };

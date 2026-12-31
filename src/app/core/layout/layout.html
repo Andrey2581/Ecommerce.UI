@@ -13,6 +13,9 @@
   }
   <span class="spacer"></span>
   <span class="user">{{ user()?.name }}</span>
+  <a matIconButton routerLink="/password" [attr.aria-label]="locale.changePassword">
+    <mat-icon>key</mat-icon>
+  </a>
   <button matIconButton type="button" [attr.aria-label]="locale.logout" (click)="logout()">
     <mat-icon>logout</mat-icon>
   </button>
