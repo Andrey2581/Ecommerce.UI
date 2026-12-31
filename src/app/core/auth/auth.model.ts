@@ -1,14 +1,9 @@
-/** Perfil que a Authentication.API põe no token; aqui é conferido como as permissões. */
+/** Perfil de administrador; o gateway o devolve junto com as permissões. */
 export const ADMINISTRATOR = 'admin';
 
 export interface Credentials {
   email: string;
   password: string;
-}
-
-export interface AccessTokenResponse {
-  accessToken: string;
-  expiresAt: string;
 }
 
 export interface User {

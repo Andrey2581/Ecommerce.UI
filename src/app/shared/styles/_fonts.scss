@@ -1,0 +1,24 @@
+// Fontes servidas pelo próprio sistema: nada é buscado no Google, e a política de segurança só libera 'self'.
+@use '@fontsource/roboto/latin-300.css';
+@use '@fontsource/roboto/latin-400.css';
+@use '@fontsource/roboto/latin-500.css';
+
+// Declarada aqui, e não pelo CSS do pacote, por causa do 'block': com 'swap' o nome do ícone
+// aparece escrito na tela até a fonte carregar.
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-display: block;
+  src: url('@fontsource/material-symbols-outlined/files/material-symbols-outlined-icons-400-normal.woff2')
+    format('woff2');
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
