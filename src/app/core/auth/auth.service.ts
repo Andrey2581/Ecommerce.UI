@@ -68,5 +68,5 @@ function readUser(token: string): User {
   const bytes = Uint8Array.from(atob(payload), (char) => char.charCodeAt(0));
   const claims = JSON.parse(new TextDecoder().decode(bytes));
 
-  return { name: claims.name, permissions: [claims.permission ?? []].flat() };
+  return { name: claims.name, permissions: [claims.permission ?? [], claims.role ?? []].flat() };
 }

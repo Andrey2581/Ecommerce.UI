@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard } from '@core/auth/auth.guard';
+import { ADMINISTRATOR } from '@core/auth/auth.model';
 import { CORE_LOCALE } from '@core/locale/core.pt-br';
 
 export const routes: Routes = [
@@ -41,6 +42,20 @@ export const routes: Routes = [
         title: CORE_LOCALE.titles.stock,
         data: { permission: 'stock.view' },
         loadComponent: () => import('./features/products/views/stock/stock').then((m) => m.Stock),
+      },
+      {
+        path: 'users',
+        title: CORE_LOCALE.titles.users,
+        data: { permission: ADMINISTRATOR },
+        loadComponent: () =>
+          import('./features/users/views/user-list/user-list').then((m) => m.UserList),
+      },
+      {
+        path: 'roles',
+        title: CORE_LOCALE.titles.roles,
+        data: { permission: ADMINISTRATOR },
+        loadComponent: () =>
+          import('./features/roles/views/role-list/role-list').then((m) => m.RoleList),
       },
     ],
   },
