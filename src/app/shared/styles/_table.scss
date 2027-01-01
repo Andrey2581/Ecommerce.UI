@@ -1,6 +1,23 @@
+@use '@angular/material' as mat;
+@use './panel';
+
 .table-container {
-  // Em telas estreitas a tabela rola sozinha, sem empurrar a página.
+  @include panel.surface;
+  // Em telas médias a tabela rola sozinha, sem empurrar a página.
   overflow-x: auto;
+  @include mat.table-overrides(
+    (
+      row-item-outline-color: var(--mat-sys-outline-variant),
+    )
+  );
+
+  th {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  tr:last-child > td {
+    border-bottom: 0;
+  }
 
   .actions {
     text-align: right;
@@ -12,7 +29,90 @@
   }
 
   .empty {
-    padding: 1rem;
+    padding: 2rem 1rem;
+    color: var(--mat-sys-on-surface-variant);
     text-align: center;
+  }
+
+  > .form-error {
+    padding: 1rem;
+  }
+}
+
+mat-paginator {
+  @include mat.paginator-overrides(
+    (
+      container-background-color: transparent,
+    )
+  );
+}
+
+.status {
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background-color: var(--mat-sys-surface-container-high);
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-medium);
+  white-space: nowrap;
+
+  &.active {
+    background-color: light-dark(#e2f3e7, #1d3a28);
+    color: light-dark(#1a6637, #a3dfb8);
+  }
+}
+
+// No celular cada linha vira um cartão: a primeira coluna é o título e as outras mostram
+// o nome da coluna, que vem do atributo data-label.
+@media (max-width: 599.98px) {
+  .table-container:has(.mat-mdc-row) {
+    border: 0;
+    background-color: transparent;
+
+    .mat-mdc-table,
+    tbody {
+      display: block;
+      background-color: transparent;
+    }
+
+    .mat-mdc-header-row {
+      display: none;
+    }
+
+    .mat-mdc-row {
+      @include panel.surface;
+      display: block;
+      height: auto;
+      margin-bottom: 0.75rem;
+      padding: 0.5rem 0;
+    }
+
+    .mat-mdc-cell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.25rem 1rem;
+      border: 0;
+      overflow-wrap: anywhere;
+      text-align: right;
+
+      &:first-child {
+        font: var(--mat-sys-title-medium);
+        text-align: left;
+      }
+
+      &[data-label]::before {
+        content: attr(data-label);
+        color: var(--mat-sys-on-surface-variant);
+        overflow-wrap: normal;
+        text-align: left;
+      }
+
+      &.actions {
+        justify-content: flex-end;
+        gap: 0;
+        padding: 0 0.25rem;
+      }
+    }
   }
 }

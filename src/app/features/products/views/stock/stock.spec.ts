@@ -5,7 +5,7 @@ import localePt from '@angular/common/locales/pt';
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { ActivatedRoute, provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { AuthService } from '@core/auth/auth.service';
 import { Product } from '../../models/product.model';
 import { MinimumStockForm } from '../minimum-stock-form/minimum-stock-form';
@@ -38,7 +38,10 @@ describe('Estoque', () => {
         provideHttpClientTesting(),
         provideRouter([]),
         { provide: LOCALE_ID, useValue: 'pt-BR' },
-        { provide: ActivatedRoute, useValue: { snapshot: { params: { id: '5' } } } },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { params: { id: '5' }, queryParamMap: convertToParamMap({}) } },
+        },
         {
           provide: AuthService,
           useValue: { hasPermission: (permission: string) => permissions.includes(permission) },

@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 :host {
   display: flex;
   flex-direction: column;
@@ -6,19 +8,25 @@
 
 .toolbar {
   gap: 0.5rem;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
 
-.app-name,
-.user {
+.logo {
+  width: 28px;
+  height: 28px;
+}
+
+.app-name {
   overflow: hidden;
+  font: var(--mat-sys-title-medium);
   text-overflow: ellipsis;
 }
 
 .environment {
   padding: 0.125rem 0.75rem;
   border-radius: 1rem;
-  background-color: var(--mat-sys-tertiary-container);
-  color: var(--mat-sys-on-tertiary-container);
+  background-color: var(--mat-sys-surface-container-high);
+  color: var(--mat-sys-on-surface-variant);
   font: var(--mat-sys-label-medium);
 }
 
@@ -27,23 +35,75 @@
 }
 
 .user {
-  font: var(--mat-sys-body-medium);
+  flex-shrink: 0;
+}
+
+.user-name {
+  display: inline-block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
 }
 
 .container {
   flex: 1;
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0,
+      container-width: 240px,
+    )
+  );
 }
 
 mat-sidenav {
-  width: 240px;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+
+  &.collapsed {
+    width: 72px;
+
+    // Sem espaço para o título, uma linha separa os grupos.
+    .group {
+      height: 0;
+      margin: 0.5rem;
+      padding: 0;
+      border-top: 1px solid var(--mat-sys-outline-variant);
+      overflow: hidden;
+    }
+  }
+}
+
+mat-nav-list {
+  padding: 0.5rem;
+}
+
+.group {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-medium);
 }
 
 main {
-  padding: 1rem;
+  box-sizing: border-box;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.5rem;
 }
 
 @media (max-width: 599.98px) {
-  .user {
+  .user-name,
+  .environment {
     display: none;
+  }
+
+  .user {
+    min-width: 0;
+
+    mat-icon {
+      margin: 0;
+    }
+  }
+
+  main {
+    padding: 1rem;
   }
 }

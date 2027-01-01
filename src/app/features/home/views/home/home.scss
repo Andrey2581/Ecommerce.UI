@@ -1,0 +1,30 @@
+.tile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  color: var(--mat-sys-on-surface-variant);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--mat-sys-primary);
+  }
+
+  strong {
+    grid-column: span 2;
+    color: var(--mat-sys-on-surface);
+    font: var(--mat-sys-headline-large);
+  }
+
+  &.alert {
+    mat-icon,
+    strong {
+      color: var(--mat-sys-error);
+    }
+  }
+}
+
+td a {
+  color: var(--mat-sys-primary);
+}
