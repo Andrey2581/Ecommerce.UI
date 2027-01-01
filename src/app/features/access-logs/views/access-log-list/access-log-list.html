@@ -1,0 +1,100 @@
+<div class="grid-form">
+  <div class="xs-12">
+    <h1>{{ locale.title }}</h1>
+    <span>{{ locale.hint }}</span>
+  </div>
+
+  <form class="xs-12 grid-form panel" [formGroup]="filters">
+    <mat-form-field class="xs-12 m-4" subscriptSizing="dynamic">
+      <mat-label>{{ locale.search }}</mat-label>
+      <input matInput type="search" formControlName="search" />
+    </mat-form-field>
+    <mat-form-field class="xs-12 s-4 m-2" subscriptSizing="dynamic">
+      <mat-label>{{ locale.event }}</mat-label>
+      <mat-select formControlName="event" canSelectNullableOptions>
+        <mat-option [value]="null">{{ locale.all }}</mat-option>
+        @for (event of events; track event) {
+          <mat-option [value]="event">{{ eventLabels[event] }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field class="xs-6 s-4 m-3" subscriptSizing="dynamic" floatLabel="always">
+      <mat-label>{{ locale.from }}</mat-label>
+      <input matInput type="date" formControlName="from" />
+    </mat-form-field>
+    <mat-form-field class="xs-6 s-4 m-3" subscriptSizing="dynamic" floatLabel="always">
+      <mat-label>{{ locale.to }}</mat-label>
+      <input matInput type="date" formControlName="to" />
+    </mat-form-field>
+  </form>
+
+  <div class="xs-12 table-container">
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+    @if (error()) {
+      <p class="form-error" role="alert">{{ error() }}</p>
+      <button matButton type="button" (click)="load()">{{ locale.retry }}</button>
+    } @else {
+      <table mat-table [dataSource]="logs()">
+        <ng-container matColumnDef="user">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.user }}</th>
+          <td mat-cell *matCellDef="let log" [matTooltip]="log.userEmail ?? ''">
+            {{ log.userName ?? locale.unknownUser }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="event">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.event }}</th>
+          <td mat-cell *matCellDef="let log" [attr.data-label]="locale.event">
+            <span
+              class="status"
+              [class.active]="log.event === 'Login'"
+              [class.alert]="log.event === 'Blocked'"
+              >{{ eventLabels[log.event] }}</span
+            >
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.date }}</th>
+          <td mat-cell *matCellDef="let log" [attr.data-label]="locale.date">
+            {{ log.createdAt | date: 'short' }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="ipAddress">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.ipAddress }}</th>
+          <td mat-cell *matCellDef="let log" [attr.data-label]="locale.ipAddress">
+            {{ log.ipAddress ?? '—' }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="device">
+          <th mat-header-cell *matHeaderCellDef>{{ locale.device }}</th>
+          <td
+            mat-cell
+            *matCellDef="let log"
+            [attr.data-label]="locale.device"
+            [matTooltip]="log.userAgent ?? ''"
+          >
+            {{ describeBrowser(log.userAgent) }}
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+        <tr *matNoDataRow>
+          <td class="empty" [attr.colspan]="columns.length">
+            {{ loading() ? '' : locale.empty }}
+          </td>
+        </tr>
+      </table>
+    }
+  </div>
+  <mat-paginator
+    class="xs-12"
+    showFirstLastButtons
+    [length]="totalCount()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="changePage($event)"
+  />
+</div>

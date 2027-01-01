@@ -39,6 +39,12 @@ export const MENU: MenuGroup[] = [
     items: [
       { label: menu.users, icon: 'group', route: '/users', permission: ADMINISTRATOR },
       { label: menu.roles, icon: 'badge', route: '/roles', permission: ADMINISTRATOR },
+      {
+        label: menu.accessLogs,
+        icon: 'history',
+        route: '/access-logs',
+        permission: ADMINISTRATOR,
+      },
     ],
   },
 ];

@@ -1,0 +1,32 @@
+main {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+article {
+  max-width: 720px;
+  padding: 2rem;
+  font: var(--mat-sys-body-large);
+}
+
+h2 {
+  margin-top: 1.5rem;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+ul {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+a {
+  margin-top: 1rem;
+}

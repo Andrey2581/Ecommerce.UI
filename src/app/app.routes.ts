@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/login/views/login/login').then((m) => m.Login),
   },
   {
+    path: 'privacy',
+    title: CORE_LOCALE.titles.privacy,
+    loadComponent: () => import('./features/privacy/views/privacy/privacy').then((m) => m.Privacy),
+  },
+  {
     path: '',
     canActivateChild: [authGuard],
     loadComponent: () => import('./core/layout/layout').then((m) => m.Layout),
@@ -56,6 +61,15 @@ export const routes: Routes = [
         data: { permission: ADMINISTRATOR },
         loadComponent: () =>
           import('./features/roles/views/role-list/role-list').then((m) => m.RoleList),
+      },
+      {
+        path: 'access-logs',
+        title: CORE_LOCALE.titles.accessLogs,
+        data: { permission: ADMINISTRATOR },
+        loadComponent: () =>
+          import('./features/access-logs/views/access-log-list/access-log-list').then(
+            (m) => m.AccessLogList,
+          ),
       },
       {
         path: 'password',
