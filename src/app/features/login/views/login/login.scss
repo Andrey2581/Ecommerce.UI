@@ -7,16 +7,25 @@ main {
   padding: 1rem;
 }
 
-mat-card {
+.panel {
+  box-sizing: border-box;
   width: 100%;
   max-width: 400px;
+  padding: 2rem;
 }
 
-h1 {
-  margin: 0;
-  font: inherit;
+header {
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
-form {
-  margin-top: 1rem;
+img {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin: 0.25rem 0 0;
+  color: var(--mat-sys-on-surface-variant);
 }

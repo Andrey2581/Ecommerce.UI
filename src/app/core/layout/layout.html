@@ -3,41 +3,73 @@
     matIconButton
     type="button"
     [attr.aria-label]="locale.menu.toggle"
-    (click)="sidenav.toggle()"
+    (click)="isWide() ? collapsed.set(!collapsed()) : sidenav.toggle()"
   >
     <mat-icon>menu</mat-icon>
   </button>
+  <img class="logo" src="favicon.svg" alt="" />
   <span class="app-name">{{ locale.appName }}</span>
   @if (environmentLabel) {
     <span class="environment">{{ environmentLabel }}</span>
   }
   <span class="spacer"></span>
-  <span class="user">{{ user()?.name }}</span>
-  <a matIconButton routerLink="/password" [attr.aria-label]="locale.changePassword">
-    <mat-icon>key</mat-icon>
-  </a>
-  <button matIconButton type="button" [attr.aria-label]="locale.logout" (click)="logout()">
-    <mat-icon>logout</mat-icon>
+  <button
+    matButton
+    type="button"
+    class="user"
+    [matMenuTriggerFor]="userMenu"
+    [attr.aria-label]="locale.userMenu + ': ' + user()?.name"
+  >
+    <mat-icon>account_circle</mat-icon>
+    <span class="user-name">{{ user()?.name }}</span>
   </button>
+  <mat-menu #userMenu="matMenu" xPosition="before">
+    <a mat-menu-item routerLink="/password">
+      <mat-icon>key</mat-icon>
+      <span>{{ locale.changePassword }}</span>
+    </a>
+    <button mat-menu-item type="button" (click)="theme.toggle()">
+      <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      <span>{{ theme.isDark() ? locale.lightTheme : locale.darkTheme }}</span>
+    </button>
+    <button mat-menu-item type="button" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>{{ locale.logout }}</span>
+    </button>
+  </mat-menu>
 </mat-toolbar>
 
-<mat-sidenav-container class="container">
-  <mat-sidenav #sidenav [mode]="isWide() ? 'side' : 'over'" [opened]="isWide()">
+<!-- autosize: o conteúdo acompanha a largura do menu quando ele recolhe. -->
+<mat-sidenav-container class="container" autosize>
+  <mat-sidenav
+    #sidenav
+    [mode]="isWide() ? 'side' : 'over'"
+    [opened]="isWide()"
+    [class.collapsed]="isCollapsed()"
+  >
     <mat-nav-list [attr.aria-label]="locale.menu.label">
-      @for (item of menu(); track item.route) {
-        <a
-          mat-list-item
-          routerLinkActive
-          #link="routerLinkActive"
-          ariaCurrentWhenActive="page"
-          [routerLink]="item.route"
-          [routerLinkActiveOptions]="{ exact: item.route === '/' }"
-          [activated]="link.isActive"
-          (click)="isWide() || sidenav.close()"
-        >
-          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-          <span matListItemTitle>{{ item.label }}</span>
-        </a>
+      @for (group of menu(); track group.label) {
+        @if (group.label) {
+          <h2 matSubheader class="group">{{ group.label }}</h2>
+        }
+        @for (item of group.items; track item.route) {
+          <a
+            mat-list-item
+            routerLinkActive
+            #link="routerLinkActive"
+            ariaCurrentWhenActive="page"
+            matTooltipPosition="right"
+            [matTooltip]="item.label"
+            [matTooltipDisabled]="!isCollapsed()"
+            [routerLink]="item.route"
+            [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+            [activated]="link.isActive"
+            (click)="isWide() || sidenav.close()"
+          >
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </a>
+        }
       }
     </mat-nav-list>
   </mat-sidenav>

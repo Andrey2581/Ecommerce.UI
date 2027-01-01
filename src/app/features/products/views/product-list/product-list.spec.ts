@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { AuthService } from '@core/auth/auth.service';
 import { Product } from '../../models/product.model';
 import { ProductForm } from '../product-form/product-form';
@@ -13,10 +14,12 @@ describe('Produtos', () => {
   let backend: HttpTestingController;
   let permissions: string[];
   let dialogData: object;
+  let queryParams: Record<string, string>;
 
   beforeEach(() => {
     vi.useFakeTimers();
     permissions = ['products.view'];
+    queryParams = {};
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -24,6 +27,10 @@ describe('Produtos', () => {
         {
           provide: AuthService,
           useValue: { hasPermission: (permission: string) => permissions.includes(permission) },
+        },
+        {
+          provide: ActivatedRoute,
+          useFactory: () => ({ snapshot: { queryParamMap: convertToParamMap(queryParams) } }),
         },
         { provide: MAT_DIALOG_DATA, useFactory: () => dialogData },
         { provide: MatDialogRef, useValue: { close: vi.fn() } },
@@ -55,6 +62,14 @@ describe('Produtos', () => {
 
     respond('search=suco&isActive=false&page=1&pageSize=20', [product], 1);
     expect(list.products()).toEqual([product]);
+  });
+
+  it('abre já filtrada pelo endereço que o painel inicial usa', () => {
+    queryParams = { isActive: 'true', lowStock: 'true' };
+    const list = instance(TestBed.createComponent(ProductList));
+
+    respond('isActive=true&lowStock=true&page=1&pageSize=20', [product], 1);
+    expect(list.filters.getRawValue()).toMatchObject({ isActive: true, lowStock: true });
   });
 
   it('volta para a última página existente quando a atual esvazia', () => {

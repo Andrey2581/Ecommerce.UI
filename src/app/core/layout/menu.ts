@@ -8,20 +8,37 @@ export interface MenuItem {
   permission?: string;
 }
 
-export const MENU: MenuItem[] = [
-  { label: CORE_LOCALE.menu.home, icon: 'home', route: '/' },
+export interface MenuGroup {
+  label?: string;
+  items: MenuItem[];
+}
+
+const { menu } = CORE_LOCALE;
+
+export const MENU: MenuGroup[] = [
+  { items: [{ label: menu.home, icon: 'home', route: '/' }] },
   {
-    label: CORE_LOCALE.menu.categories,
-    icon: 'category',
-    route: '/categories',
-    permission: 'categories.view',
+    label: menu.catalog,
+    items: [
+      {
+        label: menu.products,
+        icon: 'inventory_2',
+        route: '/products',
+        permission: 'products.view',
+      },
+      {
+        label: menu.categories,
+        icon: 'category',
+        route: '/categories',
+        permission: 'categories.view',
+      },
+    ],
   },
   {
-    label: CORE_LOCALE.menu.products,
-    icon: 'inventory_2',
-    route: '/products',
-    permission: 'products.view',
+    label: menu.access,
+    items: [
+      { label: menu.users, icon: 'group', route: '/users', permission: ADMINISTRATOR },
+      { label: menu.roles, icon: 'badge', route: '/roles', permission: ADMINISTRATOR },
+    ],
   },
-  { label: CORE_LOCALE.menu.users, icon: 'group', route: '/users', permission: ADMINISTRATOR },
-  { label: CORE_LOCALE.menu.roles, icon: 'badge', route: '/roles', permission: ADMINISTRATOR },
 ];

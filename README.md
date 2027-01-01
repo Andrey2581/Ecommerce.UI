@@ -22,7 +22,7 @@ Testes: `npm test`
 src/
   environments/     configuração por ambiente (nunca coloque segredos: tudo vai para o navegador)
   app/
-    core/           o que existe uma vez só: layout, menu, sessão, textos gerais
+    core/           o que existe uma vez só: layout, menu, tema, sessão, textos gerais
     features/       uma pasta por funcionalidade
       categories/   views, services, models e locale (textos)
     shared/         o que várias funcionalidades usam: estilos, utilitários
@@ -31,6 +31,10 @@ src/
 O serviço de login fica em `core/auth`, e não em `features/login`, porque as rotas e todas as requisições dependem dele.
 
 Para criar uma funcionalidade: crie a pasta em `features`, a rota em `app.routes.ts`, o item em `core/layout/menu.ts` e, se usar um endereço novo da API, a rota no `appsettings.json` da Gateway.API.
+
+As cores ficam em `src/styles.scss`, sempre com o par claro e escuro em `light-dark()`. O tema segue o sistema até a pessoa escolher outro no menu do usuário.
+
+Nas tabelas, cada célula leva `data-label` com o nome da coluna: no celular a linha vira um cartão e é esse nome que aparece. A primeira coluna é o título do cartão e a de ações fica sem ele.
 
 ## Ambientes
 

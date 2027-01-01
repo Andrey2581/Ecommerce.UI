@@ -14,7 +14,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '@core/auth/auth.service';
 import { PaginatorIntl } from '@shared/locale/paginator-intl';
 import { Category } from '@shared/models/category.model';
@@ -81,11 +81,13 @@ export class ProductList {
     ...(this.canEdit() || this.canViewStock() ? ['actions'] : []),
   ]);
 
+  // O painel inicial abre a lista já filtrada pelo endereço.
+  private readonly params = inject(ActivatedRoute).snapshot.queryParamMap;
   protected readonly filters = inject(FormBuilder).group({
     search: '',
     categoryId: null as number | null,
-    isActive: null as boolean | null,
-    lowStock: false,
+    isActive: (this.params.get('isActive') === 'true' || null) as boolean | null,
+    lowStock: this.params.get('lowStock') === 'true',
   });
 
   constructor() {

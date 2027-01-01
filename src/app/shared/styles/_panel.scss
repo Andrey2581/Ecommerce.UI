@@ -1,0 +1,10 @@
+@mixin surface {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  background-color: var(--mat-sys-surface);
+}
+
+.panel {
+  @include surface;
+  padding: 1rem;
+}
