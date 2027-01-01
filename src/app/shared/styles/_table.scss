@@ -59,6 +59,11 @@ mat-paginator {
     background-color: light-dark(#e2f3e7, #1d3a28);
     color: light-dark(#1a6637, #a3dfb8);
   }
+
+  &.alert {
+    background-color: var(--mat-sys-error-container);
+    color: var(--mat-sys-on-error-container);
+  }
 }
 
 // No celular cada linha vira um cartão: a primeira coluna é o título e as outras mostram
@@ -106,6 +111,14 @@ mat-paginator {
         color: var(--mat-sys-on-surface-variant);
         overflow-wrap: normal;
         text-align: left;
+      }
+
+      // A mensagem de lista vazia também é uma célula.
+      &.empty {
+        display: block;
+        padding: 1rem;
+        font: inherit;
+        text-align: center;
       }
 
       &.actions {

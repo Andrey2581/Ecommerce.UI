@@ -1,0 +1,20 @@
+<main>
+  <article class="panel">
+    <h1>{{ locale.title }}</h1>
+    <p>{{ locale.updated }}</p>
+    @for (section of locale.sections; track section.title) {
+      <h2>{{ section.title }}</h2>
+      @if (section.text) {
+        <p>{{ section.text }}</p>
+      }
+      @if (section.items.length) {
+        <ul>
+          @for (item of section.items; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      }
+    }
+    <a matButton routerLink="/">{{ locale.back }}</a>
+  </article>
+</main>

@@ -5,4 +5,5 @@ export const LOGIN_LOCALE = {
   password: 'Senha',
   required: 'Campo obrigatório',
   submit: 'Entrar',
+  privacy: 'Política de privacidade',
 };

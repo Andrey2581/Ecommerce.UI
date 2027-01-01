@@ -25,6 +25,13 @@ img {
   margin-bottom: 0.5rem;
 }
 
+a {
+  display: block;
+  margin-top: 1.5rem;
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
+}
+
 p {
   margin: 0.25rem 0 0;
   color: var(--mat-sys-on-surface-variant);
